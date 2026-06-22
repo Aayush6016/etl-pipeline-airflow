@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ETL Pipeline Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0d1117; color: white; padding: 30px; }
+    h1 { text-align: center; font-size: 28px; color: #58a6ff; margin-bottom: 6px; }
+    p.sub { text-align: center; color: #8b949e; margin-bottom: 30px; font-size: 14px; }
+
+    .cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 18px 28px; text-align: center; min-width: 140px; }
+    .card h2 { font-size: 28px; color: #58a6ff; }
+    .card p { color: #8b949e; font-size: 13px; margin-top: 4px; }
+
+    .pipeline { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 30px; flex-wrap: wrap; }
+    .pipe-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px 30px; text-align: center; min-width: 160px; }
+    .pipe-box h3 { font-size: 16px; margin-bottom: 6px; }
+    .pipe-box p { font-size: 12px; color: #8b949e; }
+    .pipe-box.extract { border-color: #58a6ff; }
+    .pipe-box.extract h3 { color: #58a6ff; }
+    .pipe-box.transform { border-color: #f0883e; }
+    .pipe-box.transform h3 { color: #f0883e; }
+    .pipe-box.load { border-color: #3fb950; }
+    .pipe-box.load h3 { color: #3fb950; }
+    .arrow { font-size: 24px; color: #8b949e; padding: 0 10px; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: #1f6feb; color: white; margin-top: 8px; }
+    .success { background: #238636; }
+
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+    .chart-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; }
+    .chart-box h3 { color: #58a6ff; font-size: 14px; margin-bottom: 14px; }
+
+    table { width: 100%; background: #161b22; border-radius: 12px; border-collapse: collapse; overflow: hidden; }
+    th { background: #1f6feb; color: white; padding: 12px 16px; text-align: left; font-size: 13px; }
+    td { padding: 10px 16px; font-size: 13px; color: #e6edf3; border-bottom: 1px solid #21262d; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #21262d; }
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .luxury   { background: #1f6feb33; color: #58a6ff; border: 1px solid #58a6ff; }
+    .midrange { background: #23863633; color: #3fb950; border: 1px solid #3fb950; }
+    .budget   { background: #f0883e33; color: #f0883e; border: 1px solid #f0883e; }
+
+    .footer { text-align: center; color: #8b949e; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+  <h1>⚡ ETL Pipeline Dashboard</h1>
+  <p class="sub">Apache Airflow Internship Project 3 — Aayush</p>
+
+  <div class="cards">
+    <div class="card"><h2>6</h2><p>Records Extracted</p></div>
+    <div class="card"><h2>6</h2><p>Records Transformed</p></div>
+    <div class="card"><h2>6</h2><p>Records Loaded</p></div>
+    <div class="card"><h2>3</h2><p>Pipeline Tasks</p></div>
+    <div class="card"><h2>✅</h2><p>Status: Success</p></div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipe-box extract">
+      <h3>📥 Extract</h3>
+      <p>Raw car data<br>saved as JSON</p>
+      <span class="status success">Success</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pipe-box transform">
+      <h3>⚙️ Transform</h3>
+      <p>Category added<br>Brand uppercased<br>Price in Lakhs</p>
+      <span class="status success">Success</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pipe-box load">
+      <h3>📤 Load</h3>
+      <p>Final data<br>saved as CSV</p>
+      <span class="status success">Success</span>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div class="chart-box">
+      <h3>Category Distribution</h3>
+      <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <h3>Fuel Type Breakdown</h3>
+      <canvas id="fuelChart"></canvas>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Brand</th><th>Model</th><th>Price (₹)</th><th>Fuel</th><th>City</th><th>Category</th><th>Price (Lakhs)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>TOYOTA</td><td>Fortuner</td><td>32,00,000</td><td>Diesel</td><td>Delhi</td><td><span class="badge luxury">Luxury</span></td><td>32.0L</td></tr>
+      <tr><td>2</td><td>HONDA</td><td>City</td><td>12,00,000</td><td>Petrol</td><td>Mumbai</td><td><span class="badge budget">Budget</span></td><td>12.0L</td></tr>
+      <tr><td>3</td><td>HYUNDAI</td><td>Creta</td><td>15,00,000</td><td>Petrol</td><td>Pune</td><td><span class="badge midrange">Mid-Range</span></td><td>15.0L</td></tr>
+      <tr><td>4</td><td>TATA</td><td>Nexon EV</td><td>18,00,000</td><td>Electric</td><td>Bangalore</td><td><span class="badge midrange">Mid-Range</span></td><td>18.0L</td></tr>
+      <tr><td>5</td><td>MAHINDRA</td><td>XUV700</td><td>21,00,000</td><td>Diesel</td><td>Chennai</td><td><span class="badge luxury">Luxury</span></td><td>21.0L</td></tr>
+      <tr><td>6</td><td>KIA</td><td>Seltos</td><td>14,00,000</td><td>Petrol</td><td>Delhi</td><td><span class="badge budget">Budget</span></td><td>14.0L</td></tr>
+    </tbody>
+  </table>
+
+  <p class="footer">Powered by Apache Airflow 2.7.0 • Docker • Python</p>
+
+  <script>
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Luxury', 'Mid-Range', 'Budget'],
+        datasets: [{
+          data: [2, 2, 2],
+          backgroundColor: ['#58a6ff', '#3fb950', '#f0883e']
+        }]
+      },
+      options: { plugins: { legend: { labels: { color: '#e6edf3' } } } }
+    });
+
+    new Chart(document.getElementById('fuelChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Petrol', 'Diesel', 'Electric'],
+        datasets: [{
+          label: 'No. of Cars',
+          data: [3, 2, 1],
+          backgroundColor: ['#58a6ff', '#3fb950', '#f0883e'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { color: '#8b949e', stepSize: 1 } },
+          x: { ticks: { color: '#8b949e' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

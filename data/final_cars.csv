@@ -1,0 +1,7 @@
+id,brand,model,price,fuel,city,category,price_in_lakhs
+1,TOYOTA,Fortuner,3200000,Diesel,Delhi,Luxury,32.0
+2,HONDA,City,1200000,Petrol,Mumbai,Budget,12.0
+3,HYUNDAI,Creta,1500000,Petrol,Pune,Mid-Range,15.0
+4,TATA,Nexon EV,1800000,Electric,Bangalore,Mid-Range,18.0
+5,MAHINDRA,XUV700,2100000,Diesel,Chennai,Luxury,21.0
+6,KIA,Seltos,1400000,Petrol,Delhi,Budget,14.0

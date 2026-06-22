@@ -1,0 +1,20 @@
+[2026-06-22T18:05:45.860+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cars_etl_pipeline.load manual__2026-06-22T18:05:40.136332+00:00 [queued]>
+[2026-06-22T18:05:45.866+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cars_etl_pipeline.load manual__2026-06-22T18:05:40.136332+00:00 [queued]>
+[2026-06-22T18:05:45.867+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2026-06-22T18:05:45.873+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): load> on 2026-06-22 18:05:40.136332+00:00
+[2026-06-22T18:05:45.877+0000] {standard_task_runner.py:57} INFO - Started process 232 to run task
+[2026-06-22T18:05:45.879+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'cars_etl_pipeline', 'load', 'manual__2026-06-22T18:05:40.136332+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/etl_pipeline.py', '--cfg-path', '/tmp/tmp1bzh7wh7']
+[2026-06-22T18:05:45.882+0000] {standard_task_runner.py:85} INFO - Job 6: Subtask load
+[2026-06-22T18:05:45.914+0000] {task_command.py:415} INFO - Running <TaskInstance: cars_etl_pipeline.load manual__2026-06-22T18:05:40.136332+00:00 [running]> on host f18a316df513
+[2026-06-22T18:05:45.959+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='aayush' AIRFLOW_CTX_DAG_ID='cars_etl_pipeline' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T18:05:40.136332+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T18:05:40.136332+00:00'
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO - ✅ Loaded 6 records to CSV
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   TOYOTA Fortuner | ₹32.0L | Luxury
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   HONDA City | ₹12.0L | Budget
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   HYUNDAI Creta | ₹15.0L | Mid-Range
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   TATA Nexon EV | ₹18.0L | Mid-Range
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   MAHINDRA XUV700 | ₹21.0L | Luxury
+[2026-06-22T18:05:45.961+0000] {logging_mixin.py:151} INFO -   KIA Seltos | ₹14.0L | Budget
+[2026-06-22T18:05:45.961+0000] {python.py:194} INFO - Done. Returned value was: None
+[2026-06-22T18:05:45.965+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=cars_etl_pipeline, task_id=load, execution_date=20260622T180540, start_date=20260622T180545, end_date=20260622T180545
+[2026-06-22T18:05:45.980+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-06-22T18:05:45.996+0000] {taskinstance.py:2784} INFO - 0 downstream tasks scheduled from follow-on schedule check

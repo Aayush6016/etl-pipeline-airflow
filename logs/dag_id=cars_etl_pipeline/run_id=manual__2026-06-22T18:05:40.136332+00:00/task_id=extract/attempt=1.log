@@ -1,0 +1,14 @@
+[2026-06-22T18:05:42.943+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cars_etl_pipeline.extract manual__2026-06-22T18:05:40.136332+00:00 [queued]>
+[2026-06-22T18:05:42.952+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cars_etl_pipeline.extract manual__2026-06-22T18:05:40.136332+00:00 [queued]>
+[2026-06-22T18:05:42.953+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2026-06-22T18:05:42.968+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): extract> on 2026-06-22 18:05:40.136332+00:00
+[2026-06-22T18:05:42.973+0000] {standard_task_runner.py:57} INFO - Started process 225 to run task
+[2026-06-22T18:05:42.980+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'cars_etl_pipeline', 'extract', 'manual__2026-06-22T18:05:40.136332+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/etl_pipeline.py', '--cfg-path', '/tmp/tmpb87n60ud']
+[2026-06-22T18:05:42.987+0000] {standard_task_runner.py:85} INFO - Job 3: Subtask extract
+[2026-06-22T18:05:43.055+0000] {task_command.py:415} INFO - Running <TaskInstance: cars_etl_pipeline.extract manual__2026-06-22T18:05:40.136332+00:00 [running]> on host f18a316df513
+[2026-06-22T18:05:43.184+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='aayush' AIRFLOW_CTX_DAG_ID='cars_etl_pipeline' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T18:05:40.136332+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T18:05:40.136332+00:00'
+[2026-06-22T18:05:43.191+0000] {logging_mixin.py:151} INFO - ✅ Extracted 6 car records
+[2026-06-22T18:05:43.191+0000] {python.py:194} INFO - Done. Returned value was: None
+[2026-06-22T18:05:43.213+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=cars_etl_pipeline, task_id=extract, execution_date=20260622T180540, start_date=20260622T180542, end_date=20260622T180543
+[2026-06-22T18:05:43.241+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-06-22T18:05:43.310+0000] {taskinstance.py:2784} INFO - 1 downstream tasks scheduled from follow-on schedule check
